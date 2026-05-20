@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyber-bg: #05050f;
+  --cyber-surface: #0a0a1a;
+  --cyber-card: #0f1023;
+  --cyber-cyan: #00f0ff;
+  --cyber-pink: #ff2bd6;
+  --cyber-purple: #a855f7;
+  --cyber-green: #00ff9f;
+  --cyber-yellow: #ffd93d;
+  --neon-glow-cyan: 0 0 20px rgba(0, 240, 255, 0.4);
+  --neon-glow-pink: 0 0 20px rgba(255, 43, 214, 0.4);
+  --neon-glow-green: 0 0 20px rgba(0, 255, 159, 0.4);
+}
+
+@layer base {
+  * {
+    @apply border-cyber-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-cyber-bg font-sans text-white antialiased;
+    background-color: var(--cyber-bg);
+  }
+
+  ::selection {
+    background: rgba(0, 240, 255, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: rgba(15, 16, 35, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .cyber-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 240, 255, 0.3),
+      rgba(168, 85, 247, 0.2),
+      rgba(255, 43, 214, 0.3)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .btn-neon {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-cyber-bg transition-all duration-300;
+    background: linear-gradient(90deg, var(--cyber-cyan), var(--cyber-purple), var(--cyber-pink));
+    background-size: 200% 100%;
+    box-shadow: var(--neon-glow-cyan);
+  }
+
+  .btn-neon:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 40px rgba(168, 85, 247, 0.3);
+  }
+
+  .btn-outline-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-6 py-3 font-medium transition-all duration-300;
+    border-color: rgba(0, 240, 255, 0.4);
+    color: var(--cyber-cyan);
+    background: transparent;
+  }
+
+  .btn-outline-neon:hover {
+    background: rgba(0, 240, 255, 0.08);
+    box-shadow: var(--neon-glow-cyan);
+    transform: translateY(-2px);
+  }
+
+  .input-cyber {
+    @apply w-full rounded-xl border bg-cyber-surface/80 px-4 py-3 font-sans text-white outline-none transition-all duration-300;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .input-cyber:focus {
+    border-color: var(--cyber-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15), var(--neon-glow-cyan);
+  }
+
+  .input-cyber::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text font-display font-bold text-transparent;
+    background-image: linear-gradient(
+      90deg,
+      var(--cyber-cyan),
+      var(--cyber-purple),
+      var(--cyber-pink),
+      var(--cyber-cyan)
+    );
+    background-size: 300% 100%;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  .glitch {
+    @apply relative inline-block;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    @apply absolute left-0 top-0 w-full;
+  }
+
+  .glitch::before {
+    color: var(--cyber-cyan);
+    animation: glitch-1 2s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+
+  .glitch::after {
+    color: var(--cyber-pink);
+    animation: glitch-2 3s infinite linear alternate-reverse;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+
+  .cyber-grid-bg {
+    background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: grid-move 20s linear infinite;
+  }
+
+  .aurora-bg {
+    background: radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 240, 255, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(168, 85, 247, 0.1), transparent),
+      radial-gradient(ellipse 50% 50% at 50% 80%, rgba(255, 43, 214, 0.06), transparent);
+  }
+
+  .badge-neon {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium;
+    border-color: rgba(0, 240, 255, 0.3);
+    background: rgba(0, 240, 255, 0.08);
+    color: var(--cyber-cyan);
+  }
+
+  .badge-real {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold;
+    border-color: rgba(0, 255, 159, 0.4);
+    background: rgba(0, 255, 159, 0.1);
+    color: var(--cyber-green);
+    box-shadow: var(--neon-glow-green);
+  }
+
+  .badge-fake {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold;
+    border-color: rgba(255, 43, 214, 0.4);
+    background: rgba(255, 43, 214, 0.1);
+    color: var(--cyber-pink);
+    box-shadow: var(--neon-glow-pink);
+  }
+
+  .scan-line {
+    @apply pointer-events-none absolute inset-x-0 h-px;
+    background: linear-gradient(90deg, transparent, var(--cyber-cyan), transparent);
+    animation: scan 3s linear infinite;
+    opacity: 0.6;
+  }
+}
+
+@keyframes glitch-1 {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-2 {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cyber-cyan), var(--cyber-purple));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--cyber-purple), var(--cyber-pink));
+}

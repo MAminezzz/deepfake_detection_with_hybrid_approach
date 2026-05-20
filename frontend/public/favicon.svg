@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ZEROFAKE">
+  <defs>
+    <linearGradient id="zg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="45%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ff2bd6"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0f1023"/>
+      <stop offset="100%" stop-color="#05050f"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#05050f"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="url(#zg)" stroke-width="6" opacity="0.35"/>
+  <path
+    d="M256 72 L392 130 V248 C392 340 330 404 256 440 C182 404 120 340 120 248 V130 Z"
+    fill="url(#shield)"
+    stroke="url(#zg)"
+    stroke-width="10"
+    filter="url(#glow)"
+  />
+  <path
+    d="M256 120 L352 162 V248 C352 312 310 358 256 384 C202 358 160 312 160 248 V162 Z"
+    fill="none"
+    stroke="url(#zg)"
+    stroke-width="4"
+    opacity="0.45"
+  />
+  <text
+    x="256"
+    y="300"
+    text-anchor="middle"
+    font-family="system-ui,Segoe UI,sans-serif"
+    font-size="168"
+    font-weight="900"
+    fill="url(#zg)"
+  >0</text>
+  <rect x="96" y="248" width="320" height="6" rx="3" fill="#00f0ff" opacity="0.85">
+    <animate attributeName="y" values="140;360;140" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.12"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.1"/>
+</svg>

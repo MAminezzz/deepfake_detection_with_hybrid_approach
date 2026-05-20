@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+*.log
+npm-debug.log*
+
+# Secrets & env
+.env
+.env.local
+*.pem
+
+# Uploads & runtime data
+backend/uploads/videos/
+backend/uploads/avatars/
+!backend/uploads/.gitkeep
+!backend/uploads/**/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Cursor / local assets
+.cursor/
